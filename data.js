@@ -1,0 +1,70 @@
+const TYPES=["戦車","航空","ロケラン"], ROLE=["防御","攻撃","支援"], COUNTER={"戦車":"航空","航空":"ロケラン","ロケラン":"戦車"}, TYPEICO={"戦車":"▰","航空":"✈","ロケラン":"➶"}, TYPECLS={"戦車":"tank","航空":"air","ロケラン":"missile"};
+const SOURCES=[
+{ id:"wiki",name:"公式 Last War Wiki",cat:"公式",title:"英雄・建造物インデックス",url:"https://wiki.lastwar.com/en/show/651",date:"2026-12-20",summary:"公式の英雄データ（36項目と案内）。ランク、スキル、専用武装、覚醒の値はゲーム内または公式の個別ページで確認。"},
+{id:"heroes",name:"Last War",cat:"英雄",title:"基本英雄一覧・役割・兵種",url:"https://lastwarsurvival.com/guides/hero-exclusive-weapons-comprehensive-guide",summary:"基本31英雄の兵種・レア度・役割。昇格後はレア度を別途管理。"},
+{id:"codex",name:"Last War Codex",cat:"英雄",title:"英雄図鑑・専用武装の解放時期",url:"https://lastwarcodex.com/a/hero-directory",summary:"各英雄の役割、昇格候補、専用武装と覚醒の解放シーズン。"},
+{id:"skill",name:"Mobalyst",cat:"英雄",title:"15人の主力英雄・スキル育成順",url:"https://mobalyst.com/last-war/guides/skill-priority",summary:"複数攻略のスキル育成順の比較。意見が割れる英雄もいるため実戦で判断。"},
+{id:"mechanic",name:"Last War Vault",cat:"編成",title:"戦闘の基礎・攻撃属性・装備",url:"https://lastwarvault.com/guides/general/combat-guide/",summary:"物理・エネルギー、装甲・レーダー、配置の考え方。"},
+{id:"ac",name:"Alliance Center",cat:"編成",title:"英雄の役割と兵種相性",url:"https://lastwarac.com/guides/heroes",summary:"同兵種の編成効果、相性による被ダメージ軽減、主力編成の例。"},
+{id:"gear",name:"Last War Vault",cat:"装備",title:"MR（赤装備）・役割別育成の優先度",url:"https://www.lastwarvault.com/guides/general/mythic-gear-upgrade-guide/",summary:"攻撃英雄は武器・チップ、防御と支援は装甲・レーダーを中心に検討。"},
+{id:"lab",name:"LWLab",cat:"装備",title:"装備の役割・強化順",url:"https://lwlab.app/guides/gear",summary:"役割ごとの4装備とボス用の攻撃装備の考え方。"},
+{id:"hubtank",name:"LastWarHub",cat:"英雄",title:"戦車の5英雄の個別特性",url:"https://lastwarhub.com/en/heroes/tank/",summary:"戦車編成・武装・覚醒の考察。"},
+{id:"hubair",name:"LastWarHub",cat:"英雄",title:"航空の5英雄の個別特性",url:"https://lastwarhub.com/en/heroes/aircraft/",summary:"航空の火力、妨害、エネルギー耐性の考察。"},
+{id:"hubmissile",name:"LastWarHub",cat:"英雄",title:"ロケランの5英雄の個別特性",url:"https://lastwarhub.com/en/heroes/missile/",summary:"ロケランの火力と挑発・反撃の考察。役割分類は基本英雄一覧を優先。"},
+{id:"exp",name:"LastRank",cat:"世界遠征",title:"S7 世界遠征：期・エリア・戦術カード",url:"https://lastrank.fun/guide/season-7-global-expedition",summary:"3期・各4エリア。初期エリアの自動挑戦、エリア別効果、非コアカードの累計強化。S7-1エリア1のみ公開効果確認済み。"},
+{id:"exp2",name:"Cpt Hedgehog",cat:"世界遠征",title:"S7 世界遠征ガイド",url:"https://cpt-hedge.com/guides/season-7-global-expedition",summary:"各エリアの解放と報酬、適用されるエリア効果の確認。"},
+{id:"cards",name:"LastRank",cat:"戦術カード",title:"S7 戦術カードの変更点",url:"https://lastrank.fun/guide/tactics-cards-season-7",summary:"兵種専用カード：ロケランの反撃強化、航空の物理耐性、戦車の戦術耐性。非コア強化が遠征で重要。"},
+{id:"aw",name:"Last War Tutorial",cat:"覚醒",title:"S7 覚醒と第1週のイベント",url:"https://www.lastwartutorial.com/season-7-week-1/",summary:"覚醒条件・英雄選択・入れ替え。"},
+{id:"awm",name:"Cpt Hedgehog",cat:"覚醒",title:"マーフィー覚醒",url:"https://cpt-hedge.com/guides/season-7-murphy-awakening",summary:"戦術スキルダメージ軽減を味方に配る防御型覚醒。"},
+{id:"awc",name:"Cpt Hedgehog",cat:"覚醒",title:"カーリー覚醒",url:"https://cpt-hedge.com/guides/season-7-carlie-awakening",summary:"開始直後の物理ダメージ軽減、覚醒星による追加効果。"},
+{id:"awmg",name:"Cpt Hedgehog",cat:"覚醒",title:"マクレガー覚醒",url:"https://cpt-hedge.com/guides/season-7-mcgregor-awakening",summary:"敵の高攻撃力英雄の戦術技を引きつける覚醒。"},
+{id:"blog",name:"らすぶろ",cat:"S7",title:"シーズン7攻略情報",url:"https://lastwarblog.com/season7/",summary:"シーズンの変更点・進行・覚醒情報を日本語で確認。"},
+{id:"season",name:"Last War Tutorial",cat:"S7",title:"S7 Return to the Golden Realm",url:"https://www.lastwartutorial.com/season-7-return-to-the-golden-realm/",summary:"シーズンイベント、英雄の昇格・覚醒、戦場の変更点。"},
+{id:"poco-exp",name:"ぽこたん",cat:"世界遠征",title:"S7 世界遠征・新砂漠・雪嵐スキル",url:"https://www.youtube.com/watch?v=P2TeN5_-Cpg",date:"2026-12-08",summary:"概要欄で第1期の戦術カード・有効バフと各兵種の編成例を確認。動画本編・固定コメントの内容は未取得。",chapters:[["0:00","世界遠征のバフ",0],["4:49","戦車・ロケラン・航空の編成例",289],["7:18","マップ変更",438],["11:22","作戦計画",682],["14:28","作戦計画の使い方",868]]},
+{id:"poco-pos",name:"ぽこたん",cat:"編成",title:"英雄の配置を考えて勝つ",url:"https://www.youtube.com/watch?v=cGR7p64wPiY",date:"2025-03-25",summary:"スキルの発動、強化の維持、妨害を意識する配置の解説。動画目次を収録。過去シーズンの例。",chapters:[["2:39","スキル発動",159],["3:48","味方の強化維持",228],["6:35","敵の妨害",395],["7:20","戦車",440],["8:41","航空",521],["9:10","ロケラン",550]]},
+{id:"poco-mix",name:"ぽこたん",cat:"編成",title:"ルシウスを使った戦車混合編成",url:"https://www.youtube.com/watch?v=nF13jpWdO2U",date:"2025-02-27",summary:"ルシウスを別兵種に起用した検証。S7では同兵種ボーナスも考慮して再検証が必要。",chapters:[["1:44","編成紹介",104],["7:54","評価",474]]},
+{id:"poco-start",name:"ぽこたん",cat:"S7",title:"S7 開幕時に知っておくこと",url:"https://www.youtube.com/watch?v=PremmVxlDRE",date:"2026-12-05",summary:"S7初期進行、ゾンビ狩り、連盟センターと戦術カード。",chapters:[["5:00","ゾンビ狩り",300],["11:00","戦術カード",660]]},
+{id:"poco-atk",name:"ぽこたん",cat:"S7",title:"金砂争奪戦 第1回・攻撃側",url:"https://www.youtube.com/watch?v=YZOLqyobvJY",date:"2026-12-26",summary:"砂虫の巣窟、ワームホールなどの攻撃側の活用を扱うプレイ記録。"},
+{id:"poco-def",name:"ぽこたん",cat:"S7",title:"金砂争奪戦 第2回・防衛側",url:"https://www.youtube.com/watch?v=cOBrCRh_9Uw",date:"2026-12-30",summary:"駐留・防衛態勢と駐留・時間延長を使ったプレイ記録。"},
+{id:"poco-channel",name:"ぽこたん",cat:"動画",title:"攻略チャンネル・新着動画",url:"https://www.youtube.com/@pokotan-desu",summary:"新しい攻略動画をチェック。動画情報は各ページで確認。"},
+{id:"poco-list",name:"ユーチュラ",cat:"動画",title:"ぽこたんの最新動画一覧",url:"https://yutura.net/channel/121919/latest/",summary:"公開された動画タイトルと概要欄を参照。"}
+];
+// 独自の要約。数値・技能名は現ゲーム内表示を優先する。
+const raw=[
+["murphy","マーフィー","Murphy",0,0,"UR","物理中心","味方前衛の耐久を支える。物理耐性を備え、覚醒で戦術スキル対策も可能。",["防御","物理耐性","軽減"],2,7,"Cannon Fire","Ironclad Barrier","Stand Firm","物理攻撃","味方の被ダメージを抑える","耐久を強化","awm"],
+["williams","ウィリアムズ","Williams",0,0,"UR","要確認","味方の防御を強化し、前衛を維持する。",["防御","軽減"],4,0,"Blast Shell","Iron Will","All-Around Armor","攻撃","味方の防御を高める","耐久を補強"],
+["kimberly","キンバリー","Kimberly",0,1,"UR","エネルギー","範囲・連続攻撃が得意な戦車の主火力。",["瞬間火力","範囲","会心"],1,6,"Energy Assault","Barrage Strike","Energy Boost","エネルギー攻撃","複数の敵への高火力","エネルギー火力強化"],
+["stetmann","ステットマン","Stetmann",0,1,"UR","エネルギー","会心とエネルギー攻撃で継続的な火力を補う。",["範囲","会心","継続火力"],5,0,"Orb Lightning","Lightning Rush","Critical Charge","エネルギー攻撃","複数の敵を攻撃","会心強化"],
+["marshall","マーシャル","Marshall",0,2,"UR","支援主体","味方の攻撃と会心を強化する。長く生存させたい。",["攻撃バフ","会心","支援"],3,0,"Triad Harmony","Command Strategy","Rapid Start","通常攻撃","味方の攻撃・会心を強化","スキルの補助"],
+["carlie","カーリー","Carlie",1,0,"UR","要確認","エネルギー耐性を持つ前衛。覚醒で開幕の物理ダメージも抑える。",["防御","エネルギー耐性","軽減"],2,7,"Dual-string Rocket","Inferno Blaze","Energy Adaption","ロケット攻撃","範囲攻撃","エネルギー耐性","awc"],
+["lucius","ルシウス","Lucius",1,0,"UR","物理（通常）","味方のエネルギー被ダメージを軽減。兵種を越えた支援にも注目。",["防御","エネルギー耐性","軽減"],4,0,"Lightning Triple Strike","Knight's Spirit","Silver Armor","物理攻撃","味方のエネルギー耐性","前衛のエネルギー耐性"],
+["dva","DVA","DVA",1,1,"UR","エネルギー","強い瞬間火力と会心を備える航空の主力。",["瞬間火力","会心","範囲"],1,6,"Vortex Missile","Steel Barrage","Precision Upgrade","エネルギー攻撃","高火力攻撃","会心を強化"],
+["morrison","モリソン","Morrison",1,1,"UR","物理","物理火力と敵防御への干渉が特徴。エネルギー耐性対策の候補。",["物理","防御低下","範囲"],5,0,"Full-Auto Machine Gun","Armor-Piercing Shot","Full Firepower","物理攻撃","敵への物理攻撃","物理火力強化"],
+["schuyler","シュイラー","Schuyler",1,1,"UR","エネルギー","妨害で敵のスキル発動を抑える。後衛への圧力も強み。",["妨害","後衛狙い"],3,0,"Power Barrage","Blast Frenzy","Antimatter Armor","攻撃","敵への攻撃・妨害","防御関連効果"],
+["adam","アダム","Adam",2,0,"UR","要確認","前衛の被ダメージ軽減や反撃を担う防御候補。",["防御","反撃","軽減"],4,0,"MK43 Vehicle-Mounted Machine Gun","Spike Armor","Counter Defense","機関銃攻撃","反撃・防御関連","前衛防御"],
+["mcgregor","マクレガー","McGregor",2,0,"UR","要確認","挑発で味方を守る。覚醒すると最高攻撃力の敵を引きつける。",["防御","妨害","挑発"],3,7,"Forward Rush","Unyielding Heart","HP Boost","攻撃","挑発・敵攻撃の抑制","HPを強化","awmg"],
+["tesla","テスラ","Tesla",2,1,"UR","エネルギー","複数の敵にエネルギー攻撃を与えるロケラン主力。",["瞬間火力","範囲","後衛狙い"],1,6,"Lightning Chain","Electric Grid Lockdown","Electric Power Boost","エネルギー攻撃","複数敵への高火力","エネルギー火力を強化"],
+["fiona","フィオナ","Fiona",2,1,"UR","物理","複数の敵に持続的なダメージを与える火力担当。",["範囲","継続火力"],5,0,"Atomic Blast","Double Trajectory","Ballistic Boost","攻撃","複数目標への攻撃","火力強化"],
+["swift","スウィフト","Swift",2,1,"UR","物理","弱った敵を狙い、仕留めるのが得意。",["物理","低HP狙い","会心"],2,0,"Precise Guidance","Targeted Strike","Weakness Targeting","弱い敵へ攻撃","物理攻撃","会心強化"],
+["mason","メイソン","Mason",0,1,"SSR","要確認","モンスター相手の火力を支援。S1でUR昇格。",["対モンスター"],0,0],
+["violet","ヴァイオレット","Violet",0,0,"SSR","要確認","前衛向け。S2でUR昇格。",["防御","対モンスター"],0,0],
+["scarlett","スカーレット","Scarlett",0,0,"SSR","要確認","ダメージ軽減で味方を守る。S3でUR昇格。",["防御","軽減"],0,0],
+["farhad","ファハド","Farhad",0,1,"SSR","要確認","複数の敵を攻撃する火力役。",["範囲"],0,0],
+["richard","リチャード","Richard",0,1,"SSR","要確認","複数の敵を狙う攻撃役。",["範囲"],0,0],
+["monica","モニカ","Monica",0,2,"SSR","支援主体","モンスター戦と資源収集に役立つ支援型。",["対モンスター","資源"],0,0],
+["loki","ロキ","Loki",0,0,"SR","要確認","序盤の前衛候補。",["防御"],0,0],
+["gump","ガンプ","Gump",0,0,"SR","要確認","序盤の前衛候補。",["防御"],0,0],
+["cage","ケイジ","Cage",1,0,"SSR","要確認","前衛を守り、対モンスターでも使える候補。",["防御","対モンスター"],0,0],
+["maxwell","マクスウェル","Maxwell",1,1,"SSR","要確認","モンスターに対する攻撃と妨害。",["対モンスター","妨害"],0,0],
+["sarah","サラ","Sarah",1,2,"SSR","支援主体","航空への支援。S4でUR昇格。",["攻撃バフ","支援"],0,0],
+["ambolt","アンボルト","Ambolt",1,1,"SR","要確認","序盤の航空火力役。",["攻撃"],0,0],
+["elsa","エルサ","Elsa",2,0,"SSR","要確認","ロケランの前衛候補。",["防御","対モンスター"],0,0],
+["braz","ブラズ","Braz",2,1,"SSR","要確認","S6でUR昇格。攻撃速度低下などの効果に注目。",["妨害"],0,0],
+["venom","ヴェノム","Venom",2,1,"SSR","要確認","毒による持続ダメージ。S5でUR昇格。",["継続火力"],0,0],
+["kane","ケイン","Kane",2,1,"SR","要確認","序盤の単体火力役。",["攻撃"],0,0]
+];
+const PROMO={mason:1,violet:2,scarlett:3,sarah:4,venom:5,braz:6};
+const HEROES=raw.map(([id,name,en,type,role,rarity,damage,summary,tags,ew,awake,auto,tactics,passive,aEffect,tEffect,pEffect,awSource])=>({id,name,en,type:TYPES[type],role:ROLE[role],rarity,damage,summary,tags,ew,awake,promo:PROMO[id],skills:auto?[[auto,aEffect],[tactics,tEffect],[passive,pEffect]]:[],sources:["heroes","codex",...(auto?["skill",["hubtank","hubair","hubmissile"][type]]:[]),...(awSource?[awSource]:[])]}));
+const AWAKENINGS={kimberly:"S6：エネルギー集中砲撃。増幅の重なりで追加攻撃。",dva:"S6：覚醒による追加の高火力攻撃。",tesla:"S6：覚醒でエネルギー火力を強化。",murphy:"S7：味方全体の戦術スキル被ダメージを抑える。星強化で最高攻撃力の味方や戦車編成への支援が増える。",carlie:"S7：開幕から味方の物理被ダメージを軽減。覚醒星でペブルの効果が増加。",mcgregor:"S7：最も攻撃力が高い敵の戦術攻撃を自身に誘導し、戦術ダメージ耐性を得る。"};
+const EXPBUFF="開幕10秒間、双方の全英雄の攻撃力が10%上昇。終了時、失ったHPの30%相当のエネルギーダメージを各英雄が受ける。";
+const STANDARD={戦車:["murphy","williams","kimberly","stetmann","marshall"],航空:["carlie","lucius","dva","morrison","schuyler"],ロケラン:["adam","mcgregor","tesla","fiona","swift"]};
