@@ -1,6 +1,6 @@
 "use strict";
 // Keep the original storage key. Updates and normal reloads do not require a restore.
-const APP_VERSION30="3.0",MAIN_KEY30="tanun-hq-v1",RECOVERY_KEY30="tanun-hq-recovery-v30",VERSION_KEY30="tanun-hq-version",BACKUP_DATE30="tanun-hq-backup-date";
+const APP_VERSION30="3.1",MAIN_KEY30="tanun-hq-v1",RECOVERY_KEY30="tanun-hq-recovery-v30",VERSION_KEY30="tanun-hq-version",BACKUP_DATE30="tanun-hq-backup-date";
 let restorePending30=null,backupNotice30="",backupSupported30=true;
 function readStore30(k){try{return localStorage.getItem(k)}catch{backupSupported30=false;return null}}
 function putStore30(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
@@ -40,5 +40,5 @@ reloadLatest29=function(){if(!save())return;let ok=recovery30(state);if(!ok&&!co
 const oldSettings30=settings;settings=function(){let h=oldSettings30(),start=h.indexOf('<div class="panel"><h2>バックアップ</h2>');if(start>=0){let end=h.indexOf("</div></div><section",start);if(end>=0)h=h.slice(0,start)+h.slice(end+6)}return backupPanel30()+h};
 const oldProfileBackup30=myProfile29;myProfile29=function(){let h=oldProfileBackup30();return h.replace(/<section class="my-panel29 my-actions29">[\s\S]*?<\/section>/,backupPanel30())};
 resetData=function(){if(!confirm("現在の登録データと端末内の控えをすべて削除しますか？ ファイル保存したバックアップからのみ復元できます。"))return;let old=state;state=defaults();ensureV2();if(!save()){state=old;return}try{localStorage.removeItem(RECOVERY_KEY30);localStorage.removeItem(BACKUP_DATE30)}catch{}backupNotice30="登録データを初期化しました。";render();toast("初期化しました")};
-const homeBefore30=home;home=function(){return homeBefore30().replace("Ver.2.9.1","Ver.3.0").replace("戦略ナビ 2.9.1","戦略ナビ 3.0")};
+const homeBefore30=home;home=function(){return homeBefore30().replace("Ver.2.9.1","Ver.3.1").replace("戦略ナビ 2.9.1","戦略ナビ 3.1")};
 render();
