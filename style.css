@@ -519,3 +519,57 @@ body.appearance31{background:radial-gradient(ellipse at 75% 0%,var(--hero-line31
 .hero-save33 .btn{width:100%;min-height:46px}
 .hero-error33{padding:8px;border:1px solid var(--danger);border-radius:8px;color:var(--danger);font-size:.85rem;margin:0 0 8px;text-align:left}
 @media(max-width:480px){.hero-stat33{padding:9px}.hero-focus33{padding:8px 4px}.hero-skill-grid33 .hero-chips33{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-tabs33{top:-14px}.hero-save33{bottom:-14px}.hero-batch33{padding:10px}.hero-focus33 .hero-level33>span{font-size:.65rem}}
+
+/* v3.4 | Support registration, distinct from in-game layouts */
+.support-shell34 [hidden]{display:none!important}
+.support-tabs34{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem;position:sticky;top:0;z-index:5;background:var(--bg);padding:.55rem 0;margin-bottom:.7rem}
+.support-tabs34 button{font:inherit;font-size:.82em;font-weight:700;min-height:44px;line-height:1.3;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:.5rem .25rem;word-break:keep-all;overflow-wrap:anywhere}
+.support-tabs34 button[aria-pressed="true"]{background:var(--primary31,var(--gold));color:var(--primary-ink31,#111);border-color:transparent}
+.support-panel34{margin-top:.6rem}
+.support-header34{display:flex;align-items:center;gap:.85rem;margin-bottom:1rem}
+.support-header34 h2{margin:0 0 .35rem}
+.support-header34 p{margin:.25rem 0 0}
+.support-photo34{width:64px;height:64px;object-fit:contain;flex:0 0 auto;border-radius:9px}
+.support-header34>.support-photo34{width:86px;height:86px}
+.support-components34,.support-sets34,.support-chipsedit34,.support-gskills34{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.support-mini34,.support-set34,.support-batch34,.support-profile34{border:1px solid var(--line);border-radius:12px;background:var(--card2,var(--card));min-width:0;padding:.75rem}
+.support-parthead34{display:flex;align-items:center;gap:.55rem;margin-bottom:.55rem;min-width:0}
+.support-parthead34>div{min-width:0}
+.support-parthead34 b,.support-parthead34 small,.support-set34 small{display:block;overflow-wrap:anywhere}
+.support-pos34{display:block;font-size:.72em;color:var(--muted);margin-bottom:.2rem}
+.support-parthead34 .visual-thumb{flex-shrink:0;width:50px;height:50px}
+.support-partinputs34{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.support-mini34 .field,.support-batch34 .field{min-width:0;margin:.4rem 0}
+.support-mini34 input,.support-mini34 select,.support-batch34 select{width:100%;min-width:0;padding:.55rem .45rem}
+.support-quick34{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0}
+.support-quick34 button{font:inherit;font-size:.8em;font-weight:650;border-radius:7px;padding:.35rem .55rem;min-height:34px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.support-setthumbs34{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.28rem;margin:.7rem 0;text-align:center}
+.support-setthumbs34>div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:.18rem}
+.support-setthumbs34 .visual-thumb{width:100%;height:auto;max-width:60px;aspect-ratio:1}
+.support-empty34{border:1px dashed var(--line);background:var(--card);border-radius:7px;width:100%;max-width:60px;aspect-ratio:1;display:grid;place-items:center;color:var(--muted);font-size:.8em}
+.support-startext34,.support-stars34{font-size:.92em;color:var(--gold);font-weight:700}
+.support-stars34{display:flex;gap:.1em;font-size:1.2em;letter-spacing:.04em}
+.support-stars34 .red34{color:#e35a60}.support-stars34 .gold34{color:#d0a036}.support-stars34 .empty34{color:var(--muted)}
+.support-set34 .rowbetween{align-items:center;flex-wrap:wrap}
+.support-setedit34 .field{margin:.6rem 0}
+.support-batch34{margin:1rem 0}
+.support-pick34,.support-titlechoices34{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.support-chipchoice34,.support-titlechoice34{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--text);padding:.65rem .35rem;border-radius:10px;overflow-wrap:anywhere}
+.support-chipchoice34 .visual-thumb{width:70px;height:70px}
+.support-chipchoice34 small,.support-titlechoice34 small{font-size:.8em;color:var(--muted)}
+.support-rank34{display:flex;align-items:center;gap:.8rem;background:var(--card2,var(--card));border:1px solid var(--line);padding:.7rem;border-radius:12px;margin:.5rem 0}
+.support-rank34 small{display:block;margin-top:.25rem}
+.support-ranknum34{width:48px;height:48px;border-radius:12px;background:var(--gold);color:var(--bg);display:grid;place-items:center;font-size:1.4em;font-weight:800}
+.support-training34{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.support-training34 .support-mini34{text-align:center;padding:.55rem .3rem}
+.support-training34 .support-photo34{width:52px;height:52px;margin:auto}
+.support-training34 .support-mini34 b{display:block}
+.support-cap34{display:block;color:var(--muted);margin:.5rem 0}
+.support-titlephoto34{width:100%;height:auto;max-width:230px;border-radius:5px}
+.support-bondpreview34{display:flex;flex-direction:column;gap:.5rem;align-items:center;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:var(--card2,var(--card));margin:.6rem 0}
+.bond-stage34{font-size:1.45em;color:var(--gold)}
+.support-profile34{margin:.7rem 0}
+.support-profile34 p{margin:.4rem 0 .6rem}
+.support-error34{color:var(--danger,#d04b55);font-size:.9em;margin:.4rem 0}
+.support-shell34 button:focus-visible,.support-setedit34 button:focus-visible,.support-pick34 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:560px){.support-sets34,.support-chipsedit34,.support-gskills34{grid-template-columns:1fr}.support-components34{gap:.4rem}.support-mini34{padding:.55rem}.support-parthead34{align-items:flex-start;flex-wrap:wrap;gap:.35rem}.support-components34 .support-parthead34 .visual-thumb{width:43px;height:43px}.support-components34 .support-parthead34 b{font-size:.85em}.support-training34 .support-mini34 input{padding:.45rem .25rem}.support-titlechoices34{grid-template-columns:1fr}.support-tabs34{position:static}.support-tabs34 button{font-size:.76em}}

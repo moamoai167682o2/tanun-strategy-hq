@@ -25,7 +25,7 @@ function scanCandidates30(kind,t,opt={}){
  if(kind==="drone"){row("ドローンLv",d.concat("level"),300,scanLabel30(t,["ドローン","drone"]));row("戦闘進化Lv",d.concat("boost"),900,scanLabel30(t,["戦闘進化","combat boost"]));row("戦力（M）",d.concat("power"),1000000,power,.000001)}
  if(kind==="component")COMPONENTS.forEach(([n],i)=>row(n,d.concat("components",i),12,scanLabel30(t,[n])));
  if(kind==="chip"){let id=opt.chip||"";row("チップの星",d.concat("chips",id,"stars"),10,st)}
- if(kind==="gorilla"){row("ゴリラLv",g.concat("level"),300,scanLabel30(t,["ゴリラ","ドミネーター","オーバーロード"]));row("戦力（M）",g.concat("power"),1000000,power,.000001)}
+ if(kind==="gorilla"){row("ゴリラLv",g.concat("level"),60,scanLabel30(t,["ゴリラ","ドミネーター","オーバーロード"]));row("戦力（M）",g.concat("power"),1000000,power,.000001)}
  if(kind==="gskill")GORILLA_SKILLS.forEach(([en,n],i)=>row(n,g.concat("skills",i),GORILLA_MAX_LEVELS[i],scanLabel30(t,[n,en])));
  if(kind==="research")RESEARCH26.forEach(([k,n])=>row(n,["growth","research",k],100,scanLabel30(t,[n],"%"),.01));
  if(kind==="building")BUILD26.forEach(([k,n])=>row(n,["growth","buildings",k],100,scanLabel30(t,[n.split("（")[0]])));
