@@ -27,22 +27,62 @@ function sameSelect28(label,prefix,n,max,choices){return `<div class="same-selec
 function heroGearPromotion28(i){let el=$("hp"+i);if(Number(el?.value)>0)$("hg"+i).value=40;if(Number(el?.value)===5&&$("hstep"+i))$("hstep"+i).value="0"}
 function maxHeroGear28(){for(let i=0;i<4;i++){$("hg"+i).value=40;$("hp"+i).value=5;if($("hstep"+i))$("hstep"+i).value="0"}}
 function heroPowerField28(id,value,label){return field(label,input(id,measured28(value)>0?value:"","例：11.59","number",'min="0" step=".001" inputmode="decimal"'))}
+// Compact hero growth editor. Inputs keep the existing roster IDs and units.
+const HERO_SECTIONS33=[["base","基本"],["gear","装備"],["skill","スキル"],["weapon","専用武装"]];
+const SKILL_SLOTS33=[["左上","通常攻撃","攻"],["右上","戦術スキル","技"],["左下","パッシブ","常"],["右下","第4スキル","熟"]];
+const FOCUS_SLOTS33=[["左","攻撃力","攻"],["中央","体力","体"],["右","防御力","防"]];
+function heroSection33(k,scroll=true){
+ if(!HERO_SECTIONS33.some(([v])=>v===k))return;
+ HERO_SECTIONS33.forEach(([v])=>{let p=$("hero-section33-"+v),b=$("hero-tab33-"+v);if(p)p.hidden=v!==k;if(b)b.setAttribute("aria-pressed",String(v===k))});
+ if(scroll&&$("dialog"))$("dialog").scrollTop=0;
+}
+function heroLevelText33(id,v,max,label){
+ return `<div class="hero-level33"><span aria-hidden="true">Lv.</span><input id="${id}" type="number" inputmode="numeric" min="0" max="${max}" step="1" value="${E(known26(v)?v:"")}" placeholder="–" aria-label="${E(label+" レベル")}" oninput="heroLevelChanged33('${id}')"></div>`;
+}
+function heroLevelChanged33(id){
+ if(id==="hew"){let n=$("hew")?.value,el=$("ew-status33");if(el)el.textContent=Number(n)===30?"本体MAX到達 · 追加強化を登録できます":"追加強化は本体Lv30で解放されます"}
+}
+function heroSetLevel33(id,n,max){let el=$(id),v=cleanNum28(n,max);if(!el||v===null)return;el.value=String(v);heroLevelChanged33(id)}
+function heroLevelChips33(id,max,choices,maxText=false){
+ return `<div class="hero-chips33">${choices.map(v=>`<button type="button" class="hero-chip33" onclick="heroSetLevel33('${id}',${v},${max})" aria-label="${E(id==="hew"?"専用武装":"スキル")} Lv${v}">${maxText&&v===max?"MAX":v}</button>`).join("")}</div>`;
+}
+function heroAllSkills33(v){for(let i=0;i<4;i++)heroSetLevel33("hs"+i,v,40)}
+function heroSkillPanel33(r){
+ return `<h3 class="section">英雄スキル</h3><p class="tiny">ゲームのスキル画面と同じ位置を見ながら、4つのLvを入力。</p>
+ <div class="hero-batch33"><b>4つのLvをまとめて入力</b><div class="hero-chips33 hero-batch-chips33">${[0,10,20,30,40].map(v=>`<button type="button" class="hero-chip33" onclick="heroAllSkills33(${v})">Lv${v}</button>`).join("")}</div></div>
+ <div class="hero-skill-grid33">${SKILL_SLOTS33.map(([pos,label,icon],i)=>`<article class="hero-stat33"><div class="hero-stat-top33"><span class="hero-stat-icon33" aria-hidden="true">${icon}</span><span class="hero-pos33">${pos}</span></div><label for="hs${i}">${label}</label>${i===3?'<span class="hero-sub33">熟練・覚醒など</span>':''}${heroLevelText33("hs"+i,r.skills?.[i],40,label)}${heroLevelChips33("hs"+i,40,[10,20,30,40])}</article>`).join("")}</div>
+ <p class="tiny">通常の上限は30、専用武装で対応スキルは最大40。ゲームに表示された上限を優先してください。Lv.MAXだけで40とは限りません。</p>`;
+}
+function heroWeaponPanel33(r){
+ return `<h3 class="section">専用武装</h3><article class="hero-weapon-main33"><div class="hero-step33">本体</div><label for="hew">専用武装のレベル</label><div class="hero-weapon-value33">${heroLevelText33("hew",r.ew,30,"専用武装本体")}<strong class="hero-cap33">/ 30</strong></div>${heroLevelChips33("hew",30,[0,10,20,30],true)}<p id="ew-status33" class="hero-status33">${Number(r.ew)===30?"本体MAX到達 · 追加強化を登録できます":"追加強化は本体Lv30で解放されます"}</p></article>
+ <h3 class="section">Lv30以降の追加強化</h3><p class="tiny">ゲーム画面の3つのマークを左から順番に入力。</p>
+ <div class="hero-focus-grid33">${FOCUS_SLOTS33.map(([pos,label,icon],i)=>`<article class="hero-stat33 hero-focus33"><span class="hero-pos33">${pos}</span><span class="hero-stat-icon33 focus-icon33 focus-icon33-${i}" aria-hidden="true">${icon}</span><label for="hf${i}">${label}</label>${heroLevelText33("hf"+i,r.focus?.[i],300,label+"の追加強化")}<span class="hero-sub33">上限300</span></article>`).join("")}</div>
+ <p class="tiny">入力例：攻撃20 ／ 体力21 ／ 防御16。空欄は未入力、0は未育成です。</p>
+ <details class="guide-optional"><summary>よく使うLvを選択</summary><div class="growth-fields">${EW_FOCUS28.map((n,i)=>field(n,`<select aria-label="${n}の節目Lv" onchange="if(this.value!=='')heroSetLevel33('hf${i}',this.value,300);this.value=''"><option value="">節目Lvを選択</option>${[0,10,20,50,100,150,200,250,300].map(v=>`<option value="${v}">${v===300?"MAX（300）":"Lv "+v}</option>`).join("")}</select>`)).join("")}</div></details>
+ <details class="guide-optional"><summary>解放条件・ボーナス</summary>${focusNotice28()}<p class="tiny">全英雄へのステータスボーナスと、50レベルごとの対象英雄ボーナスがあるとされています。ゲームの戦力換算はしません。</p></details>`;
+}
+function heroError33(message,section){heroSection33(section||"base");let el=$("hero-error33");if(el){el.hidden=false;el.textContent=message}toast(message)}
+function heroValidation33(message){let m=message.match(/：(hs\d|hf\d|hew|hlevel|hstars|hg\d|hp\d|hstep\d)$/),id=m?.[1]||"",section=id.startsWith("hs")&&!id.startsWith("hstars")&&!id.startsWith("hstep")?"skill":id==="hew"||id.startsWith("hf")?"weapon":/^(hg|hp\d|hstep)/.test(id)?"gear":"base";let label=id==="hew"?"専用武装":id.startsWith("hf")?EW_FOCUS28[Number(id.slice(2))]:/^hs\d$/.test(id)?SKILL_SLOTS33[Number(id.slice(2))][1]:id==="hlevel"?"英雄レベル":id==="hstars"?"英雄の星":id?GEAR_SLOTS[Number(id.at(-1))]:"";return heroError33(m&&label?message.replace("："+id,"（"+label+"）"):message,section)}
+
 const priorEdit28=editHero;
 editHero=function(id){
  let h=hero(id);if(!h)return;let r=roster(h);
  let gearSlots=GEAR_SLOTS.map((g,i)=>`<div class="hero-gear28"><div class="row"><span>${gearThumb(g,r.gearStars?.[i]===5?"神話":"UR","small-thumb")}</span><div><b>${g}</b>${pips28(r.gearStars?.[i])}</div></div>${field("Lv（基本上限40）",quickNum28("hg"+i,r.gear?.[i],40,[0,10,20,30,40]))}${field("昇格",promotionSelect28("hp"+i,r.gearStars?.[i],`heroGearPromotion28(${i})`))}<details><summary>次の昇格までの強化（任意）</summary>${field("0〜4回",sel("hstep"+i,["","0","1","2","3","4"],String(r.gearSteps?.[i]??"")))}</details></div>`).join("");
  modal(h.name+"｜育成状況",`<div class="rowbetween hero-edit-photo">${heroThumb(h,"detail-portrait")}<div><b>${E(h.name)}</b><p class="tiny">${E(h.type)} · ${E(h.role)} · ${effectiveRarity(h)}</p></div></div>
+ <div class="hero-edit33"><nav class="hero-tabs33" aria-label="育成項目">${HERO_SECTIONS33.map(([k,label],i)=>`<button type="button" id="hero-tab33-${k}" aria-pressed="${i===0}" onclick="heroSection33('${k}')">${label}</button>`).join("")}</nav>
+ <section id="hero-section33-base" class="hero-panel33"><h3 class="section">基本情報</h3>
  <label class="checkline"><input id="owned" type="checkbox" ${r.owned!==false?"checked":""}> 所持英雄として登録</label>${h.promo?`<label class="checkline"><input id="promoted" type="checkbox" ${r.promoted?"checked":""}> UR昇格済み（S${h.promo}）</label>`:""}
  <div class="growth-fields">${field("英雄レベル",quickNum28("hlevel",r.level,175,[150,155,160,165,170,175]))}${field("英雄の星",starsSelect28("hstars",r.stars))}${heroPowerInput31("hpower",r.power)}${field("覚醒",sel("haw",["未入力","未覚醒","解放済み・星なし","1","2","3","4","5"],String(r.awakened?(r.aw||"解放済み・星なし"):r.awakened===false?"未覚醒":"未入力")))}</div>
- <h3 class="section">装備の育成</h3><p class="tiny">Lv40が基本上限。黄1〜4 → MR（赤・MAX）5。昇格を選ぶとLv40になります。</p><div class="btnrow">${btn("全装備MAX（赤）","maxHeroGear28()","small")}</div>${sameSelect28("4装備の基本Lvを揃える","hg",4,40,[0,10,20,30,40])}${sameSelect28("4装備の昇格を揃える","hp",4,5,[0,1,2,3,4,5])}<div class="growth-fields gear-grid28">${gearSlots}</div>
+ ${field("メモ",`<textarea id="hmemo">${E(r.note||"")}</textarea>`)}
+ </section><section id="hero-section33-gear" class="hero-panel33" hidden><h3 class="section">装備の育成</h3><p class="tiny">Lv40が基本上限。黄1〜4 → MR（赤・MAX）5。昇格を選ぶとLv40になります。</p><div class="btnrow">${btn("全装備MAX（赤）","maxHeroGear28()","small")}</div>${sameSelect28("4装備の基本Lvを揃える","hg",4,40,[0,10,20,30,40])}${sameSelect28("4装備の昇格を揃える","hp",4,5,[0,1,2,3,4,5])}<div class="growth-fields gear-grid28">${gearSlots}</div>
  <details class="guide-optional"><summary>Lv40以降の設計図と昇格</summary><p>UR設計図は黄1〜4に5・10・15・20枚（合計50枚）。MR設計図は最後の赤に10枚。各昇格の前に4段階の強化があり、設計図以外の素材も必要。</p>${sourcesLine(["gear-promotion28","gear-promotion-steps28"])}</details>
  <p class="tiny">所持装備を別途登録済みの場合、その装備配分は個別装備を優先します。ここは英雄の装備育成を記録する欄です。</p>
- <h3 class="section">英雄スキル</h3><p class="tiny">通常の上限は30、専用武装で対応スキルの上限は最大40。一部スキルは別の上限があるためゲーム画面を優先。</p>${sameSelect28("全スキルを同じLvにする","hs",4,40,[0,10,20,30,40])}<div class="growth-fields">${["通常攻撃","戦術スキル","パッシブ","熟練・覚醒"].map((n,i)=>field(n,quickNum28("hs"+i,r.skills?.[i],40,[0,10,20,30,40]))).join("")}</div>
- <h3 class="section">専用武装</h3>${field("専用武装Lv",quickNum28("hew",r.ew,30,[0,10,20,30]))}<details class="guide-optional" ${Number(r.ew)>=30?"open":""}><summary>Lv30以降の重点強化（攻撃・体力・防御）</summary>${focusNotice28()}<div class="growth-fields">${EW_FOCUS28.map((n,i)=>field(n+" Lv",quickNum28("hf"+i,r.focus?.[i],300,[0,10,20,50,100,150,200,250,300]))).join("")}</div><p class="tiny">全英雄へのステータスボーナスと、50レベルごとの対象英雄ボーナスがあるとされています。ゲームの戦力換算はしません。</p></details>
- ${field("メモ",`<textarea id="hmemo">${E(r.note||"")}</textarea>`)}${btn("育成状況を保存",`saveHero('${E(id)}')`,"primary")}`)
+ </section><section id="hero-section33-skill" class="hero-panel33" hidden>${heroSkillPanel33(r)}</section>
+ <section id="hero-section33-weapon" class="hero-panel33" hidden>${heroWeaponPanel33(r)}</section>
+ <div class="hero-save33"><p id="hero-error33" class="hero-error33" role="alert" hidden></p>${btn("育成状況を保存",`saveHero('${E(id)}')`,"primary")}<p class="hero-sub33">別の項目に切り替えても、入力内容はそのままです。</p></div></div>`)
 };
 function checkedInt28(id,max){let el=$(id),n=cleanNum28(el?.value,max);if(el?.value!==""&&n===null)throw Error("0〜"+max+"の整数で入力してください："+id);return n}
-saveHero=function(id){let old=roster(hero(id)),aw=$("haw").value;let level,stars,ew,gear,skills,gearStars,gearSteps,focus,power;try{power=parseRawPower31($("hpower").value);level=checkedInt28("hlevel",175);stars=checkedInt28("hstars",5);ew=checkedInt28("hew",30);gear=GEAR_SLOTS.map((_,i)=>checkedInt28("hg"+i,40));skills=GEAR_SLOTS.map((_,i)=>checkedInt28("hs"+i,40));gearStars=GEAR_SLOTS.map((_,i)=>checkedInt28("hp"+i,5));gearSteps=GEAR_SLOTS.map((_,i)=>checkedInt28("hstep"+i,4));focus=EW_FOCUS28.map((_,i)=>checkedInt28("hf"+i,300));}catch(e){return toast(e.message)}if(gearStars.some((x,i)=>x>0&&gear[i]!==40))return toast("昇格済み装備はLv40にしてください");if(gearSteps.some((x,i)=>x>0&&(gear[i]!==40||gearStars[i]===5)))return toast("昇格途中の強化はLv40・赤未到達の装備に記録してください");if(focus.some(x=>x>0)&&ew!==30)return toast("重点強化を登録する場合は専用武装Lv30にしてください");
+saveHero=function(id){let old=roster(hero(id)),aw=$("haw").value;let level,stars,ew,gear,skills,gearStars,gearSteps,focus,power;try{power=parseRawPower31($("hpower").value);level=checkedInt28("hlevel",175);stars=checkedInt28("hstars",5);ew=checkedInt28("hew",30);gear=GEAR_SLOTS.map((_,i)=>checkedInt28("hg"+i,40));skills=GEAR_SLOTS.map((_,i)=>checkedInt28("hs"+i,40));gearStars=GEAR_SLOTS.map((_,i)=>checkedInt28("hp"+i,5));gearSteps=GEAR_SLOTS.map((_,i)=>checkedInt28("hstep"+i,4));focus=EW_FOCUS28.map((_,i)=>checkedInt28("hf"+i,300));}catch(e){return heroValidation33(e.message)}if(gearStars.some((x,i)=>x>0&&gear[i]!==40))return heroError33("昇格済み装備はLv40にしてください","gear");if(gearSteps.some((x,i)=>x>0&&(gear[i]!==40||gearStars[i]===5)))return heroError33("昇格途中の強化はLv40・赤未到達の装備に記録してください","gear");if(focus.some(x=>x>0)&&ew!==30)return heroError33("追加強化を登録する場合は専用武装本体をLv30にしてください","weapon");
  let backup=clone26(state);state.roster[id]={...old,owned:$("owned").checked,promoted:$("promoted")?.checked||false,level,stars,ew,awakened:aw==="未入力"?null:aw!=="未覚醒",aw:aw==="未入力"?null:num(aw,0,5),gear,gearStars,gearSteps,skills,focus,power,note:$("hmemo").value};if(!save()){state=backup;return}let warn=focusWarning28(focus);closeModal();render();toast(warn||"育成状況を保存しました")};
 
 // Hero promotion data is also used by fallback equipment allocation and the reference score.
